@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Default deny. Publish these before anything is stored: with them in place,
+// no read and no write succeeds from a browser.
+//
+// The data layer that will use Firestore is not in this version of the app, so
+// these rules open nothing. When that layer lands it comes with the collections
+// it writes, and each one needs its own narrow rule here: who may read it, who
+// may write it, and which fields and sizes are allowed. Nothing else should be
+// opened, and a rule like the pattern below is the shape to adapt, not to copy
+// as it is.
+//
+//   match /someCollection/{docId} {
+//     allow read: if request.auth != null && request.auth.uid == docId;
+//     allow write: if request.auth != null
+//                  && request.auth.uid == docId
+//                  && request.resource.data.keys().hasOnly(['a', 'b', 'c'])
+//                  && request.resource.data.b is string
+//                  && request.resource.data.b.size() < 500;
+//   }
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
