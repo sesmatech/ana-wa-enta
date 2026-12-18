@@ -1,0 +1,41 @@
+/* Base rules for the four page-kit wrappers (see src/filekit.tsx).
+   The app's own src/style.css builds everything inside them. */
+
+:root {
+    --file-text: 16px;
+    --file-font-text: "Noto Sans Arabic", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --file-font-display: "Noto Naskh Arabic", Georgia, serif;
+}
+
+.file-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 36px;
+    color: #251f21;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    font-family: var(--file-font-text);
+    font-size: var(--file-text);
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.file-card > * { min-width: 0; }
+.file-card :focus-visible { outline: 2px solid #251f21; outline-offset: 2px; }
+
+.file-group { display: flex; flex-direction: column; gap: 24px; }
+.file-group-label { margin: 0; font: inherit; color: #6b5b58; }
+.file-group-head { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.file-group-heading {
+    margin: 0;
+    font-family: var(--file-font-display);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.file-closing { margin: 0; color: #6b5b58; }
