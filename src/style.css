@@ -598,7 +598,28 @@ main.file-card,
     box-shadow: 0 0 0 4px rgba(207, 67, 38, 0.08);
 }
 
+.ar-date-field { position: relative; display: block; }
+
 .ar-input-date { text-align: start; }
+
+/* Chrome's own Arabic date placeholder comes out mirrored, so the empty field
+   shows the app's own «يوم / شهر / سنة» instead: the browser's text is hidden
+   until a date is picked, and the calendar button stays as it is. */
+.ar-input-date.is-empty { color: transparent; }
+.ar-input-date.is-empty::-webkit-datetime-edit { color: transparent; }
+.ar-input-date::-webkit-calendar-picker-indicator { opacity: 1; }
+
+.ar-date-hint {
+    position: absolute;
+    inset-inline-start: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--ar-body);
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ar-ink-2);
+    pointer-events: none;
+}
 
 .ar-person-date {
     margin: 0;

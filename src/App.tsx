@@ -287,20 +287,28 @@ function PersonCard(props: {
             </label>
             <label className="ar-field" htmlFor={id}>
                 <span className="ar-field-label">تاريخ الميلاد</span>
-                <input
-                    id={id}
-                    className="ar-input ar-input-date"
-                    type="date"
-                    dir="ltr"
-                    min="1900-01-01"
-                    max="2099-12-31"
-                    value={props.date}
-                    onChange={(event) => props.onDate(event.target.value)}
-                />
+                {/* The field is RTL like the page. Chrome draws its own Arabic
+                    date placeholder mirrored («موي / رهش / ة نس»), so while the
+                    field is empty the browser's text is made transparent and the
+                    app shows «يوم / شهر / سنة» itself. The value stays ISO. */}
+                <span className="ar-date-field">
+                    <input
+                        id={id}
+                        className={props.date ? 'ar-input ar-input-date' : 'ar-input ar-input-date is-empty'}
+                        type="date"
+                        min="1900-01-01"
+                        max="2099-12-31"
+                        value={props.date}
+                        onChange={(event) => props.onDate(event.target.value)}
+                    />
+                    {props.date ? null : (
+                        <span className="ar-date-hint" aria-hidden="true">يوم / شهر / سنة</span>
+                    )}
+                </span>
             </label>
-            <p className={birth ? 'ar-person-date' : 'ar-person-date is-empty'}>
-                {birth ? formatDate(birth) : 'اليوم والشهر والسنة'}
-            </p>
+            {/* The field itself carries «يوم / شهر / سنة» while it is empty, so
+                this line only appears once there is a date to spell out. */}
+            {birth ? <p className="ar-person-date">{formatDate(birth)}</p> : null}
         </div>
     );
 }
